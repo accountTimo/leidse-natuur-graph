@@ -1,4 +1,6 @@
-# Planten Leidse Natuur Graph - eerste 2 planten (sprint 1, Taiga #47)
+# Planten Leidse Natuur Graph - 5 planten (sprint 1, Taiga #47 en #48)
+# Locaties en gegevens gecontroleerd in de plantendatabase van de Hortus:
+# https://hortusleiden.gardenexplorer.org/
 
 @prefix lng:  <https://w3id.org/leidse-natuur-graph/ontologie#> .
 @prefix id:   <https://w3id.org/leidse-natuur-graph/id/> .
@@ -23,13 +25,29 @@ id:collectie-hortus-leiden
 
 # ---------- Locaties ----------
 
-id:locatie-buitentuin
+id:locatie-ginkgogazon
     a lng:Locatie ;
-    rdfs:label "Buitentuin"@nl .
+    rdfs:label "Ginkgogazon"@nl , "Ginkgo lawn"@en ;
+    rdfs:comment "Gazon tussen de tropische kassen; het kassencomplex is in 1938 rond de ginkgo gebouwd."@nl .
 
 id:locatie-victoriakas
     a lng:Locatie ;
     rdfs:label "Victoriakas"@nl .
+
+id:locatie-kas-04
+    a lng:Locatie ;
+    rdfs:label "Kas 04 (Nepenthes-collectie)"@nl , "Greenhouse 04 (Nepenthes collection)"@en ;
+    rdfs:comment "Een van de tropische kassen."@nl .
+
+id:locatie-entree-a1
+    a lng:Locatie ;
+    rdfs:label "Entree, vak A1"@nl , "Entrance, bed A1"@en ;
+    rdfs:comment "Bij de ingang van de Hortus, in de voortuin."@nl .
+
+id:locatie-singelkant
+    a lng:Locatie ;
+    rdfs:label "Singelkant"@nl , "Canal side"@en ;
+    rdfs:comment "Rand van de tuin langs de Witte Singel."@nl .
 
 # ---------- Soorten ----------
 
@@ -47,15 +65,36 @@ id:soort-victoria-amazonica
     lng:oorspronkelijkUit wd:Q155 ;          # Brazilie
     owl:sameAs wd:Q162070 .
 
+id:soort-amorphophallus-titanum
+    a lng:Soort ;
+    rdfs:label "Reuzenaronskelk"@nl , "Titan arum"@en ;
+    lng:wetenschappelijkeNaam "Amorphophallus titanum" ;
+    lng:oorspronkelijkUit wd:Q252 ;          # Indonesie (Sumatra)
+    owl:sameAs wd:Q431224 .
+
+id:soort-laburnum-anagyroides
+    a lng:Soort ;
+    rdfs:label "Goudenregen"@nl , "Common laburnum"@en ;
+    lng:wetenschappelijkeNaam "Laburnum anagyroides" ;
+    lng:oorspronkelijkUit wd:Q142 , wd:Q38 ; # Frankrijk, Italie (Midden- en Zuid-Europa)
+    owl:sameAs wd:Q147939 .
+
+id:soort-quercus-robur
+    a lng:Soort ;
+    rdfs:label "Zomereik"@nl , "English oak"@en ;
+    lng:wetenschappelijkeNaam "Quercus robur" ;
+    lng:oorspronkelijkUit wd:Q55 ;           # Nederland (inheems, dus geen exoot)
+    owl:sameAs wd:Q165145 .
+
 # ---------- Planten in de Hortus ----------
 
 id:plant-ginkgo-1
     a lng:Plant ;
     rdfs:label "Ginkgo in de Hortus"@nl ;
     lng:isExemplaarVan id:soort-ginkgo-biloba ;
-    lng:staatOp id:locatie-buitentuin ;        # TODO exacte plek in de tuin controleren
+    lng:staatOp id:locatie-ginkgogazon ;       # bron: Hortus Garden Explorer, taxon 8073
     lng:maaktDeelUitVan id:collectie-hortus-leiden ;
-    lng:aangeplantIn "1785"^^xsd:gYear .       # TODO jaartal controleren bij de Hortus
+    lng:aangeplantIn "1785"^^xsd:gYear .       # bron: Hortus Garden Explorer en museum.nl
 
 id:plant-victoria-1
     a lng:Plant ;
@@ -63,3 +102,27 @@ id:plant-victoria-1
     lng:isExemplaarVan id:soort-victoria-amazonica ;
     lng:staatOp id:locatie-victoriakas ;
     lng:maaktDeelUitVan id:collectie-hortus-leiden .
+
+id:plant-amorphophallus-1
+    a lng:Plant ;
+    rdfs:label "Reuzenaronskelk in kas 04"@nl ;
+    rdfs:comment "Bloeit maar eens in de vijf tot tien jaar; de bloeiwijze kan zo'n 2 meter hoog worden."@nl ;
+    lng:isExemplaarVan id:soort-amorphophallus-titanum ;
+    lng:staatOp id:locatie-kas-04 ;
+    lng:maaktDeelUitVan id:collectie-hortus-leiden .   # bron: Garden Explorer, taxon 986
+
+id:plant-goudenregen-1
+    a lng:Plant ;
+    rdfs:label "Oude goudenregen bij de ingang"@nl ;
+    rdfs:comment "Zou in 1601 geplant zijn, maar dateert volgens de Hortus waarschijnlijk uit de eerste helft van de 18e eeuw. Daarom geen plantjaar opgenomen."@nl ;
+    lng:isExemplaarVan id:soort-laburnum-anagyroides ;
+    lng:staatOp id:locatie-entree-a1 ;
+    lng:maaktDeelUitVan id:collectie-hortus-leiden .   # bron: Garden Explorer, taxon 9572
+
+id:plant-zomereik-1
+    a lng:Plant ;
+    rdfs:label "Zomereik aan de singelkant"@nl ;
+    rdfs:comment "Vanzelf opgekomen (niet aangeplant)."@nl ;
+    lng:isExemplaarVan id:soort-quercus-robur ;
+    lng:staatOp id:locatie-singelkant ;
+    lng:maaktDeelUitVan id:collectie-hortus-leiden .   # bron: Garden Explorer, taxon 13549

@@ -13,5 +13,6 @@ SELECT ?plant ?soortNaam ?latijn ?locatie ?wikidata WHERE {
      lng:wetenschappelijkeNaam ?latijn ;
      owl:sameAs ?wikidata .
   ?l rdfs:label ?locatie .
-  FILTER(lang(?soortNaam) = "nl")
+  FILTER(lang(?soortNaam) = "nl" && lang(?locatie) = "nl")
 }
+ORDER BY ?latijn
