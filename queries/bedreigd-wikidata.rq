@@ -1,0 +1,19 @@
+# Federated query: IUCN-status (Wikidata P141) van onze soorten, live opgehaald
+
+PREFIX lng:  <https://w3id.org/leidse-natuur-graph/ontologie#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT ?latijn ?statusNaam WHERE {
+  ?s a lng:Soort ;
+     lng:wetenschappelijkeNaam ?latijn ;
+     owl:sameAs ?wd .
+  OPTIONAL {
+    SERVICE <https://query.wikidata.org/sparql> {
+      ?wd wdt:P141 ?status .
+      ?status rdfs:label ?statusNaam .
+      FILTER(lang(?statusNaam) = "nl")
+    }
+  }
+}

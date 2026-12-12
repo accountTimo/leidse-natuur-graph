@@ -1,0 +1,65 @@
+# Planten Leidse Natuur Graph - eerste 2 planten (sprint 1, Taiga #47)
+
+@prefix lng:  <https://w3id.org/leidse-natuur-graph/ontologie#> .
+@prefix id:   <https://w3id.org/leidse-natuur-graph/id/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix wd:   <http://www.wikidata.org/entity/> .
+
+# ---------- Organisatie en collectie ----------
+
+id:organisatie-hortus-leiden
+    a foaf:Organization ;
+    foaf:name "Hortus botanicus Leiden" ;
+    foaf:homepage <https://www.hortusleiden.nl/> ;
+    owl:sameAs wd:Q2468128 .
+
+id:collectie-hortus-leiden
+    a lng:Collectie ;
+    rdfs:label "Levende collectie Hortus botanicus Leiden"@nl ;
+    lng:beheerdDoor id:organisatie-hortus-leiden .
+
+# ---------- Locaties ----------
+
+id:locatie-buitentuin
+    a lng:Locatie ;
+    rdfs:label "Buitentuin"@nl .
+
+id:locatie-victoriakas
+    a lng:Locatie ;
+    rdfs:label "Victoriakas"@nl .
+
+# ---------- Soorten ----------
+
+id:soort-ginkgo-biloba
+    a lng:Soort ;
+    rdfs:label "Japanse notenboom"@nl , "Ginkgo"@en ;
+    lng:wetenschappelijkeNaam "Ginkgo biloba" ;
+    lng:oorspronkelijkUit wd:Q148 ;          # China
+    owl:sameAs wd:Q43284 .
+
+id:soort-victoria-amazonica
+    a lng:Soort ;
+    rdfs:label "Reuzenwaterlelie"@nl , "Giant water lily"@en ;
+    lng:wetenschappelijkeNaam "Victoria amazonica" ;
+    lng:oorspronkelijkUit wd:Q155 ;          # Brazilie
+    owl:sameAs wd:Q162070 .
+
+# ---------- Planten in de Hortus ----------
+
+id:plant-ginkgo-1
+    a lng:Plant ;
+    rdfs:label "Ginkgo in de Hortus"@nl ;
+    lng:isExemplaarVan id:soort-ginkgo-biloba ;
+    lng:staatOp id:locatie-buitentuin ;        # TODO exacte plek in de tuin controleren
+    lng:maaktDeelUitVan id:collectie-hortus-leiden ;
+    lng:aangeplantIn "1785"^^xsd:gYear .       # TODO jaartal controleren bij de Hortus
+
+id:plant-victoria-1
+    a lng:Plant ;
+    rdfs:label "Reuzenwaterlelie in de Victoriakas"@nl ;
+    lng:isExemplaarVan id:soort-victoria-amazonica ;
+    lng:staatOp id:locatie-victoriakas ;
+    lng:maaktDeelUitVan id:collectie-hortus-leiden .

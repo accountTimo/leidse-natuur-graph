@@ -1,0 +1,19 @@
+# Systeem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+
+# Node / Python
+node_modules/
+__pycache__/
+.venv/
+
+# Geheimen (API-sleutels nooit in de repo)
+.env
+
+# Blazegraph-databasebestanden
+*.jnl

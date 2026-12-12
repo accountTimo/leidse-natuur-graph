@@ -1,0 +1,97 @@
+# Ontologie Leidse Natuur Graph - versie 0.1 (sprint 1)
+# Basis-URI: https://w3id.org/leidse-natuur-graph/  (w3id-aanvraag loopt via Mathijs, Taiga #9)
+
+@prefix lng:     <https://w3id.org/leidse-natuur-graph/ontologie#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://w3id.org/leidse-natuur-graph/ontologie>
+    a owl:Ontology ;
+    rdfs:label "Ontologie Leidse Natuur Graph"@nl ;
+    dcterms:description "Klassen en eigenschappen voor planten in de Hortus Botanicus Leiden, gekoppeld aan Wikidata."@nl ;
+    owl:versionInfo "0.1" .
+
+# ---------- Klassen ----------
+
+lng:Soort
+    a owl:Class ;
+    rdfs:label "Soort"@nl , "Species"@en ;
+    rdfs:comment "Een plantensoort, bijvoorbeeld Ginkgo biloba. Gekoppeld aan Wikidata met owl:sameAs."@nl .
+
+lng:Plant
+    a owl:Class ;
+    rdfs:label "Plant"@nl , "Plant specimen"@en ;
+    rdfs:comment "Een concreet exemplaar van een soort dat in de Hortus staat."@nl .
+
+lng:Locatie
+    a owl:Class ;
+    rdfs:label "Locatie"@nl , "Location"@en ;
+    rdfs:comment "Een plek in de Hortus, zoals een kas of een deel van de tuin."@nl .
+
+lng:Collectie
+    a owl:Class ;
+    rdfs:label "Collectie"@nl , "Collection"@en ;
+    rdfs:comment "Een verzameling planten die door een organisatie wordt beheerd."@nl .
+
+# Subklassen die in sprint 2 met regels (Apache Jena) worden afgeleid
+lng:BedreigdeSoort
+    a owl:Class ;
+    rdfs:subClassOf lng:Soort ;
+    rdfs:label "Bedreigde soort"@nl , "Threatened species"@en ;
+    rdfs:comment "Soort met een IUCN-status kwetsbaar, bedreigd of ernstig bedreigd (Wikidata P141). Wordt afgeleid."@nl .
+
+lng:Exoot
+    a owl:Class ;
+    rdfs:subClassOf lng:Soort ;
+    rdfs:label "Exoot"@nl , "Exotic species"@en ;
+    rdfs:comment "Soort die oorspronkelijk niet uit Nederland komt. Wordt afgeleid uit lng:oorspronkelijkUit."@nl .
+
+# ---------- Objecteigenschappen ----------
+
+lng:isExemplaarVan
+    a owl:ObjectProperty ;
+    rdfs:label "is exemplaar van"@nl ;
+    rdfs:domain lng:Plant ;
+    rdfs:range lng:Soort .
+
+lng:staatOp
+    a owl:ObjectProperty ;
+    rdfs:label "staat op"@nl ;
+    rdfs:domain lng:Plant ;
+    rdfs:range lng:Locatie .
+
+lng:maaktDeelUitVan
+    a owl:ObjectProperty ;
+    rdfs:label "maakt deel uit van"@nl ;
+    rdfs:domain lng:Plant ;
+    rdfs:range lng:Collectie .
+
+lng:beheerdDoor
+    a owl:ObjectProperty ;
+    rdfs:label "beheerd door"@nl ;
+    rdfs:domain lng:Collectie ;
+    rdfs:range foaf:Organization .
+
+lng:oorspronkelijkUit
+    a owl:ObjectProperty ;
+    rdfs:label "oorspronkelijk uit"@nl ;
+    rdfs:domain lng:Soort ;
+    rdfs:comment "Land van herkomst, als Wikidata-item (bijvoorbeeld wd:Q148 voor China)."@nl .
+
+# ---------- Datatype-eigenschappen ----------
+
+lng:wetenschappelijkeNaam
+    a owl:DatatypeProperty ;
+    rdfs:label "wetenschappelijke naam"@nl ;
+    rdfs:domain lng:Soort ;
+    rdfs:range xsd:string .
+
+lng:aangeplantIn
+    a owl:DatatypeProperty ;
+    rdfs:label "aangeplant in"@nl ;
+    rdfs:domain lng:Plant ;
+    rdfs:range xsd:gYear .

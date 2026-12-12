@@ -1,0 +1,17 @@
+# Alle planten met soort, Latijnse naam, locatie en Wikidata-link
+
+PREFIX lng:  <https://w3id.org/leidse-natuur-graph/ontologie#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+SELECT ?plant ?soortNaam ?latijn ?locatie ?wikidata WHERE {
+  ?p a lng:Plant ;
+     rdfs:label ?plant ;
+     lng:isExemplaarVan ?s ;
+     lng:staatOp ?l .
+  ?s rdfs:label ?soortNaam ;
+     lng:wetenschappelijkeNaam ?latijn ;
+     owl:sameAs ?wikidata .
+  ?l rdfs:label ?locatie .
+  FILTER(lang(?soortNaam) = "nl")
+}
