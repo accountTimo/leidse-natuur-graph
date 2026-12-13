@@ -1,9 +1,41 @@
 services:
   blazegraph:
-    image: lyrasis/blazegraph:2.1.5
-    container_name: lng-blazegraph
+    build: ./dev/blazegraph
+    volumes:
+      - blazegraph-data:/data
     ports:
-      - "9999:8080"
+      - "127.0.0.1:9999:9999"
+
+  blazegraph-data:
+    image: curlimages/curl:8.12.1
+    depends_on:
+      - blazegraph
+    volumes:
+      - ./data:/data:ro
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        endpoint=http://blazegraph:9999/blazegraph/sparql
+        for file in /data/ontologie.ttl /data/planten.ttl; do
+          count=0
+          while :; do
+            code=$$(curl -sS -o /tmp/blazegraph-response -w '%{http_code}' -X POST "$$endpoint" -H 'Content-Type: text/turtle' --data-binary "@$$file" || true)
+            case "$$code" in 2??) echo "Geladen: $$file"; break ;; esac
+            count=$$((count + 1))
+            if [ "$$count" -ge 60 ]; then echo "Laden mislukt: $$file (HTTP $$code)"; cat /tmp/blazegraph-response 2>/dev/null || true; exit 1; fi
+            sleep 2
+          done
+        done
+
+  web:
+    build: ./webapp
     environment:
-      - JAVA_OPTS=-Xmx1g
-    restart: unless-stopped
+      SPARQL_ENDPOINT: http://blazegraph:9999/blazegraph/sparql
+    depends_on:
+      blazegraph-data:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  blazegraph-data:

@@ -1,3 +1,3 @@
 # Webapp
 
-Hier komt de webapplicatie die de planten uit Blazegraph toont (Taiga #7).
+De eerste Node.js-webapp zoekt in de bestaande projectdata in Blazegraph.
