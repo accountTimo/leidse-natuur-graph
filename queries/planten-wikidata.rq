@@ -1,0 +1,44 @@
+# Federated query: onze planten uit Blazegraph + foto, familie en IUCN-status live uit Wikidata
+# Uitvoeren op http://localhost:9999/blazegraph/sparql (Taiga #5, rubric 3 en 4)
+#
+# Het eerste deel komt uit onze eigen RDF (Hortus-data). Met owl:sameAs vinden we het
+# Wikidata-item van de soort. Het SERVICE-blok stuurt alleen die Wikidata-ID's naar
+# query.wikidata.org en haalt daar de rest op. GROUP BY + SAMPLE zorgt voor één rij per plant,
+# ook als Wikidata meerdere foto's heeft (bijvoorbeeld de ginkgo).
+
+PREFIX lng:  <https://w3id.org/leidse-natuur-graph/ontologie#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX wd:   <http://www.wikidata.org/entity/>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT ?plant ?soortNaam ?latijn ?locatie ?wikidata
+       (SAMPLE(?f) AS ?foto) (SAMPLE(?fam) AS ?familie) (SAMPLE(?st) AS ?status)
+WHERE {
+  # Eigen data (Blazegraph)
+  ?p a lng:Plant ;
+     rdfs:label ?plant ;
+     lng:isExemplaarVan ?s ;
+     lng:staatOp ?l .
+  ?s rdfs:label ?soortNaam ;
+     lng:wetenschappelijkeNaam ?latijn ;
+     owl:sameAs ?wikidata .
+  ?l rdfs:label ?locatie .
+  FILTER(lang(?soortNaam) = "nl" && lang(?locatie) = "nl")
+
+  # Wikidata (live). OPTIONAL: als Wikidata traag is of niets weet, blijft de plant in de lijst.
+  OPTIONAL {
+    SERVICE <https://query.wikidata.org/sparql> {
+      ?wikidata wdt:P225 ?wdNaam .
+      OPTIONAL { ?wikidata wdt:P18 ?f }
+      OPTIONAL { ?wikidata wdt:P171+ ?famItem .
+                 ?famItem wdt:P105 wd:Q35409 ;
+                          wdt:P225 ?fam }
+      OPTIONAL { ?wikidata wdt:P141 ?stItem .
+                 ?stItem rdfs:label ?st .
+                 FILTER(lang(?st) = "nl") }
+    }
+  }
+}
+GROUP BY ?plant ?soortNaam ?latijn ?locatie ?wikidata
+ORDER BY ?latijn
