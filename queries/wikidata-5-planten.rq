@@ -1,0 +1,15 @@
+# Wikidata-gegevens van onze 5 soorten: wetenschappelijke naam, foto, familie en IUCN-status (P141)
+# Uitvoeren op https://query.wikidata.org/ (Taiga #4, rubric 3)
+#
+# P225 = wetenschappelijke naam, P18 = afbeelding, P171 = moedertaxon,
+# P105 = taxonomische rang (Q35409 = familie), P141 = IUCN-status
+
+SELECT DISTINCT ?soort ?soortLabel ?latijn ?foto ?familie ?familieLabel ?status ?statusLabel WHERE {
+  VALUES ?soort { wd:Q43284 wd:Q162070 wd:Q431224 wd:Q147939 wd:Q165145 }
+  ?soort wdt:P225 ?latijn .
+  OPTIONAL { ?soort wdt:P18 ?foto }
+  OPTIONAL { ?soort wdt:P171+ ?familie . ?familie wdt:P105 wd:Q35409 }
+  OPTIONAL { ?soort wdt:P141 ?status }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "nl,en". }
+}
+ORDER BY ?latijn
